@@ -2,8 +2,8 @@
 
 **Rules baseline:** FedRAMP Consolidated Rules for 2026, v2026.10.13.01  
 **Certification Profile:** 20x · Program · Class C  
-**Latest automated validation run:** 2026-12-01T12:41:44.473260+00:00 (37 pass / 9 fail of 46)  
-**Generated:** 2026-12-01 13:28 UTC by `scripts/generate_ksi_traceability.py`
+**Latest automated validation run:** 2026-12-02T04:36:38.085932+00:00 (36 pass / 10 fail of 46)  
+**Generated:** 2026-12-02 05:23 UTC by `scripts/generate_ksi_traceability.py`
 
 Each entry traces the verbatim CR26 indicator statement to the measures that
 demonstrate it (curated CLI validations and their objectives), the evidence
@@ -428,7 +428,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-MLA-01
 - **NIST 800-53 controls:** ac-17.1, ac-20.1, au-2, au-3, au-3.1, au-4, au-5, au-6.1, au-6.3, au-7, au-7.1, au-8, au-9, au-11, ir-4.1, si-4.2, si-4.4, si-7.7
 - **Evaluation policy:** mode `output`, pass threshold 100%, required operational metrics: trail_logging_metrics, s3_logging_coverage_metrics, alb_access_log_metrics
-- **Latest verdict:** **PASS** — ✅ Excellent (100%): A Security Information and Event Management (SIEM) or similar system(s) is used and persistently reviewed for central... | 4/5 resources compliant, 1 unverified. | Verified: Trail is Secure (Multi-Reg…
+- **Latest verdict:** **FAIL** — ❌ Insufficient (75%): A Security Information and Event Management (SIEM) or similar system(s) is used and persistently reviewed for central... | 3/5 resources compliant, 1 unverified. | Verified: Trail is Secure (Multi-R…
 - **Measures (validation objectives):**
   - PRIMARY: Validate existence and configuration of the CloudTrail trail.
   - STATUS: Confirm CloudTrail is actually 'IsLogging': true. Uses TrailARN to avoid naming conflicts. Mode 2 (operational effectiveness) — TrailLoggingMetricsPrimitive computes logging_rate as % of trails with IsLogging=true; KSI-MLA-01 target is 100%.
@@ -684,7 +684,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-SVC-08
 - **NIST 800-53 controls:** sc-4
 - **Evaluation policy:** mode `capability`, pass threshold 80%
-- **Latest verdict:** **PASS** — ✅ Excellent (100%): Plans, procedures, and the state of information resources are persistently reviewed after making changes to limit and... | 3/3 resources compliant. | Verified: Data lifecycle: 1 S3 lifecycle rule(s) f…
+- **Latest verdict:** **PASS** — ✅ Excellent (100%): Plans, procedures, and the state of information resources are persistently reviewed after making changes to limit and... | 2/3 resources compliant, 1 unverified. | Verified: No lingering manual RDS sn…
 - **Measures (validation objectives):**
   - AUTOMATION: Validate S3 lifecycle rules on the compliance data bucket that automatically expire/remove residual objects.
   - RESIDUAL: Validate that manual RDS snapshots (residual database artifacts) are bounded/managed, not accumulating.
