@@ -497,7 +497,7 @@
     "justification": "Validates proper lifecycle management by auditing credential rotation. Instead of listing static roles, it scans the Credential Report for stale passwords (>90 days) and unused access keys.",
     "cli_commands": [
       {
-        "command": "aws iam generate-credential-report > /dev/null && aws iam get-credential-report --output text | base64 --decode || echo 'Permission Denied'",
+        "command": "aws iam generate-credential-report > /dev/null && aws iam get-credential-report --query Content --output text | base64 --decode || echo 'Permission Denied'",
         "note": "PRIMARY: Retrieve the full Credential Report to analyze password and key rotation ages.",
         "expected_output": "Credential report must show password and access key rotation within 90 days"
       },
