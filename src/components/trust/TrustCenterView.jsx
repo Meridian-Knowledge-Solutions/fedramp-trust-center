@@ -341,6 +341,7 @@ export const TrustCenterView = () => {
                         ['Vulnerability Disclosure Report (VDR)', `${vdr?.metadata?.vdr_standard || 'CR26 (FRR-VDR/FRR-VER)'} · aggregate`, 'pub', () => window.open(`${BASE_PATH}vdr_public_metrics.json`, '_blank')],
                         ['Significant Change Notifications (SCN)', `${oar?.data_sources?.scn_history_entries ?? 41} on record · FRR-SCN`, 'pub', () => jump('monitoring')],
                         ['CSO Public Metadata', 'FRR-CDS · machine-readable', 'pub', () => window.open(`${BASE_PATH}cso_public_info.json`, '_blank')],
+                        ['VDR/VER Migration Progress Report (Mini-SDR)', 'Schema 0.2.0 · rules 2026.11.02.01 · FRR-VDR/FRR-VER', 'pub', () => window.open(`${BASE_PATH}reports/vdr-ver-migration/index.html`, '_blank')],
                         ['3PAO Assessment Evidence', 'Independent assessor · access-controlled', 'nda', () => guard('3PAO Assessment')],
                         ['Certification Package (OSCAL)', 'Full artifact bundle · access-controlled', 'nda', downloadPackage]].map((d, i) => (
                             <div className="lrow" key={i} onClick={d[3]}>

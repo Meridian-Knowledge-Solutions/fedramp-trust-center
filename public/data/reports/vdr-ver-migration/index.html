@@ -4,43 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VDR/VER Migration</title>
+<link rel="icon" type="image/png" href="/fedramp-trust-center/meridian-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #ffffff; --fg: #1a2332; --muted: #5b6b7f; --line: #d8dee8; --accent: #1f5fbf; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --bg: #10151d; --fg: #e8edf4; --muted: #96a3b4; --line: #2a3442; --accent: #6aa5f0; }
-  }
-  :root[data-theme="dark"] { --bg: #10151d; --fg: #e8edf4; --muted: #96a3b4; --line: #2a3442; --accent: #6aa5f0; }
-  body { background: var(--bg); color: var(--fg); font: 15px/1.6 system-ui, -apple-system, sans-serif; margin: 0; padding: 32px 16px; }
-  main { max-width: 640px; margin: 0 auto; }
-  h1 { font-size: 1.35rem; margin: 0 0 4px; }
-  p.sub { color: var(--muted); margin: 0 0 24px; font-size: 0.92rem; }
-  ul { list-style: none; padding: 0; margin: 0; }
-  li { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
-  a { color: var(--accent); text-decoration: none; font-weight: 600; }
-  a:hover { text-decoration: underline; }
-  .d { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
-  footer { color: var(--muted); font-size: 0.82rem; margin-top: 28px; }
+  :root { --bg: #09090b; --panel: #121217; --line: rgba(255,255,255,0.10); --ink: #e2e8f0; --muted: #64748b; --accent: #60a5fa; }
+  :root[data-theme="light"] { --bg: #f8f9fb; --panel: #ffffff; --line: rgba(10,14,19,0.12); --ink: #1a2332; --muted: #5b6b7f; --accent: #1f5fbf; }
+  body { background: var(--bg); color: var(--ink); font: 15px/1.65 'Geist', system-ui, -apple-system, sans-serif; margin: 0; padding: 48px 16px; }
+  main { max-width: 680px; margin: 0 auto; }
+  .kick { font: 500 11px/1 'Geist Mono', monospace; letter-spacing: 0.14em; color: var(--accent); text-transform: uppercase; margin-bottom: 12px; }
+  h1 { font-size: 1.6rem; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em; }
+  p.lede { color: var(--muted); margin: 0 0 28px; font-size: 0.95rem; }
+  .lrow { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; text-decoration: none; color: inherit; transition: background 0.15s ease; }
+  .lrow:hover { background: rgba(255,255,255,0.05); }
+  :root[data-theme="light"] .lrow:hover { background: rgba(10,14,19,0.04); }
+  .t { font-weight: 600; font-size: 0.97rem; }
+  .d { color: var(--muted); font-size: 0.86rem; margin-top: 3px; }
+  .meta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .pub { font: 500 10px/1 'Geist Mono', monospace; letter-spacing: 0.1em; color: #10b981; border: 1px solid rgba(16,185,129,0.3); border-radius: 5px; padding: 4px 7px; }
+  .ar { color: var(--muted); }
+  footer { color: var(--muted); font-size: 0.82rem; margin-top: 32px; border-top: 1px solid var(--line); padding-top: 16px; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 <main>
+  <div class="kick">FedRAMP 20x · FRR-VDR / FRR-VER</div>
   <h1>VDR/VER Migration — Progress Report</h1>
-  <p class="sub">Meridian Knowledge Solutions, LLC · Meridian LMS · FedRAMP 20x Class C (FR2527956755) · as of 2026-12-15</p>
-  <ul>
-    <li>
-      <a href="vdr_ver_migration_mini_sdr.json">vdr_ver_migration_mini_sdr.json</a>
-      <div class="d">Progress Report Mini-SDR — implementation-status schema 0.2.0, rules 2026.11.02.01. 37 rule responses: 35 Fully Implemented, 1 Partially Implemented (with Corrective Action Plan), 1 Not Applicable.</div>
-    </li>
-    <li>
-      <a href="fedramp_vdr_report.html">fedramp_vdr_report.html</a>
-      <div class="d">Human-readable vulnerability activity report (aggregate counts only — no CVE identifiers or resource identifiers).</div>
-    </li>
-    <li>
-      <a href="fedramp_vdr_report.json">fedramp_vdr_report.json</a>
-      <div class="d">Machine-readable vulnerability activity report (same aggregate data).</div>
-    </li>
-  </ul>
-  <footer>Published as part of the FedRAMP FY27 Q1 Security Inbox exercise. Data classification: PUBLIC — aggregate metrics only.</footer>
+  <p class="lede">Meridian Knowledge Solutions, LLC · Meridian LMS · FedRAMP 20x Class C (FR2527956755) · as of 2026-12-15</p>
+
+  <a class="lrow" href="vdr_ver_migration_mini_sdr.json">
+    <div><div class="t">Progress Report Mini-SDR</div>
+      <div class="d">vdr_ver_migration_mini_sdr.json · implementation-status schema 0.2.0 · rules 2026.11.02.01 · 37 rule responses: 35 Fully Implemented, 1 Partially Implemented (with Corrective Action Plan), 1 Not Applicable</div></div>
+    <div class="meta"><span class="pub">OPEN ACCESS</span><span class="ar">→</span></div>
+  </a>
+
+  <a class="lrow" href="fedramp_vdr_report.html">
+    <div><div class="t">Vulnerability Activity Report (human-readable)</div>
+      <div class="d">fedramp_vdr_report.html · aggregate counts only — no CVE identifiers or resource identifiers</div></div>
+    <div class="meta"><span class="pub">OPEN ACCESS</span><span class="ar">→</span></div>
+  </a>
+
+  <a class="lrow" href="fedramp_vdr_report.json">
+    <div><div class="t">Vulnerability Activity Report (machine-readable)</div>
+      <div class="d">fedramp_vdr_report.json · same aggregate data, machine-readable</div></div>
+    <div class="meta"><span class="pub">OPEN ACCESS</span><span class="ar">→</span></div>
+  </a>
+
+  <footer>
+    Published as part of the FedRAMP FY27 Q1 Security Inbox exercise. Data classification: PUBLIC — aggregate metrics only.
+    · <a href="/fedramp-trust-center/">← Trust Center</a>
+  </footer>
 </main>
 </body>
 </html>
