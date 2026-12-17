@@ -2,8 +2,8 @@
 
 **Rules baseline:** FedRAMP Consolidated Rules for 2026, v2026.10.13.01  
 **Certification Profile:** 20x · Program · Class C  
-**Latest automated validation run:** 2026-12-13T20:23:41.161566+00:00 (37 pass / 9 fail of 46)  
-**Generated:** 2026-12-13 21:24 UTC by `scripts/generate_ksi_traceability.py`
+**Latest automated validation run:** 2026-12-17T17:47:58.721004+00:00 (39 pass / 7 fail of 46)  
+**Generated:** 2026-12-17 18:35 UTC by `scripts/generate_ksi_traceability.py`
 
 Each entry traces the verbatim CR26 indicator statement to the measures that
 demonstrate it (curated CLI validations and their objectives), the evidence
@@ -109,7 +109,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-CNA-04
 - **NIST 800-53 controls:** cm-2, si-3
 - **Evaluation policy:** mode `capability`, pass threshold 100%
-- **Latest verdict:** **FAIL** — ❌ Insufficient (98%): The functionality and privileges for infrastructure and services are strictly defined. | 95/97 resources compliant. | Verified: Verified: Governance document '[resource]' is substantive (1070 bytes,…
+- **Latest verdict:** **FAIL** — ❌ Insufficient (98%): The functionality and privileges for infrastructure and services are strictly defined. | 96/98 resources compliant. | Verified: Verified: Governance document '[resource]' is substantive (1070 bytes,…
 - **Measures (validation objectives):**
   - IMMUTABILITY: Validate the documented immutable-infrastructure methodology — all production changes via version-controlled Terraform (state in S3 with versioning + DynamoDB state locking, PR-reviewed plan/apply, change tracked in git history). The Terraform state itself lives in the mks-states bucket in a SEPARATE AWS account (cross-account, not readable by the validation role); the immutable-IaC methodology is evidenced as code in governance/. [Policy-as-code home: governance/ in this git repository; validated via GitHub contents API.]
   - FUNCTIONALITY: Check for Security Groups allowing 'All Traffic' (-1). Absence of these proves strictly defined network functionality.
@@ -158,7 +158,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-CNA-02
 - **NIST 800-53 controls:** ac-17.3, ac-18.1, ac-18.3, ac-20.1, ca-9, sc-7.3, sc-7.4, sc-7.5, sc-7.8, sc-8, sc-10, si-10, si-11, si-16
 - **Evaluation policy:** mode `capability`, pass threshold 100%
-- **Latest verdict:** **FAIL** — ❌ Insufficient (96%): Machine-based information resources are persistently reviewed to ensure they have a minimal attack surface and that l... | 24/26 resources compliant. | Verified: Private Subnet: '[resource]' has pub…
+- **Latest verdict:** **FAIL** — ❌ Insufficient (95%): Machine-based information resources are persistently reviewed to ensure they have a minimal attack surface and that l... | 23/25 resources compliant. | Verified: Private Subnet: '[resource]' has pub…
 - **Measures (validation objectives):**
   - ATTACK SURFACE: Validate the existence of Private Subnets (where Public IP mapping is disabled).
   - LATERAL MOVEMENT: Validate Security Groups that allow access ONLY from other specific Security Groups (Tiered Security), rather than broad IP ranges.
@@ -173,7 +173,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-CNA-06
 - **NIST 800-53 controls:** —
 - **Evaluation policy:** mode `capability`, pass threshold 100%
-- **Latest verdict:** **PASS** — ✅ Excellent (100%): Machine-based information resources are persistently reviewed to ensure they are appropriately optimized for high ava... | 8/8 resources compliant. | Verified: Load Balancer '[resource]' spans 2 AZs.;…
+- **Latest verdict:** **PASS** — ✅ Excellent (100%): Machine-based information resources are persistently reviewed to ensure they are appropriately optimized for high ava... | 7/7 resources compliant. | Verified: Load Balancer '[resource]' spans 2 AZs.;…
 - **Measures (validation objectives):**
   - NETWORK HA: Validate that Load Balancers are configured across multiple Availability Zones.
   - DATABASE HA: Validate that critical RDS instances have Multi-AZ enabled for automatic failover.
@@ -203,7 +203,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-CNA-05
 - **NIST 800-53 controls:** sc-5, si-8, si-8.2
 - **Evaluation policy:** mode `capability`, pass threshold 100%
-- **Latest verdict:** **FAIL** — ❌ Insufficient (85%): The effectiveness of protection against denial of service attacks and other unwanted activity for machine-based infor... | 6/8 resources compliant, 1 unverified. | Verified: WAF protection active: 1…
+- **Latest verdict:** **PASS** — ✅ Excellent (100%): The effectiveness of protection against denial of service attacks and other unwanted activity for machine-based infor... | 7/8 resources compliant, 1 unverified. | Verified: WAF protection active: 1 W…
 - **Measures (validation objectives):**
   - DDOS LAYER 7: Validate existence of Web Application Firewalls (WAF) to block malicious requests.
   - DDOS LAYER 3/4 (Shield): Validate Load Balancers. AWS Shield Standard provides automatic, always-on Layer 3/4 DDoS protection for every ALB/NLB at no cost — load balancers ARE the protected perimeter. (No per-resource subscription exists for Shield Standard; this is the AWS baseline.)
@@ -238,7 +238,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-IAM-07
 - **NIST 800-53 controls:** ac-2.2, ac-2.3, ac-2.13, ac-6.7, ia-4.4, ia-12, ia-12.2, ia-12.3, ia-12.5
 - **Evaluation policy:** mode `capability`, pass threshold 100%
-- **Latest verdict:** **FAIL** — ❌ Insufficient (0%): The lifecycle and privileges of all accounts, roles, and groups are securely managed using automation. | 0/2 resources compliant, 1 unverified. | Failures: IAM credential report (2 users): 1 access k…
+- **Latest verdict:** **FAIL** — ❌ Insufficient (0%): The lifecycle and privileges of all accounts, roles, and groups are securely managed using automation. | 0/2 resources compliant, 1 unverified. | Failures: IAM credential report (4 users): 1 access k…
 - **Measures (validation objectives):**
   - PRIMARY: Retrieve the full Credential Report to analyze password and key rotation ages.
   - AUDIT: Identify potential 'Zombie Roles' that are older than a specific threshold (adjust date as needed).
@@ -305,7 +305,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-IAM-03
 - **NIST 800-53 controls:** ac-2, ac-2.2, ac-4, ac-6.5, ia-3, ia-5.2, ra-5.5
 - **Evaluation policy:** mode `capability`, pass threshold 100%
-- **Latest verdict:** **PASS** — ✅ Excellent (100%): Appropriately secure authentication methods are used and persistently reviewed for non-user accounts and services. | 93/95 resources compliant, 1 unverified. | Verified: RBAC Active: 1 role(s); all 1 …
+- **Latest verdict:** **FAIL** — ❌ Insufficient (97%): Appropriately secure authentication methods are used and persistently reviewed for non-user accounts and services. | 94/98 resources compliant, 1 unverified. | Verified: RBAC Active: 1 role(s); all …
 - **Measures (validation objectives):**
   - Validate Trust Policies for CUSTOMER managed roles only.
   - Validate Service Accounts (Bots) that do not have console access (should rely on keys/roles).
@@ -412,7 +412,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-MLA-07
 - **NIST 800-53 controls:** ac-2.4, ac-6.9, ac-17.1, ac-20.1, au-2, au-7.1, au-12, si-4.4, si-4.5, si-7.7
 - **Evaluation policy:** mode `output`, pass threshold 100%, required operational metrics: rds_audit_log_metrics
-- **Latest verdict:** **FAIL** — ❌ Insufficient (91%): A list of information resources and event types that will be logged, monitored, and audited is maintained and persist... | 11/12 resources compliant. | Verified: AWS Config recorder '[resource]' con…
+- **Latest verdict:** **PASS** — ✅ Excellent (100%): A list of information resources and event types that will be logged, monitored, and audited is maintained and persist... | 12/12 resources compliant. | Verified: AWS Config recorder '[resource]' confi…
 - **Measures (validation objectives):**
   - INVENTORY: Validate that AWS Config is recording the 'List of Information Resources'.
   - EVENTS: Validate that CloudTrail is defining the 'Event Types' to be logged.
@@ -650,7 +650,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-SVC-06
 - **NIST 800-53 controls:** ac-17.2, ia-5.2, ia-5.6, sc-12, sc-17
 - **Evaluation policy:** mode `output`, pass threshold 100%, required operational metrics: kms_rotation_metrics, cert_expiry_metrics, secret_rotation_metrics
-- **Latest verdict:** **FAIL** — ❌ Insufficient (72%): Management, protection, and regular rotation of digital keys, certificates, and other secrets is automated and persis... | 8/28 resources compliant, 10 unverified. | Verified: Secret '[resource]' ha…
+- **Latest verdict:** **PASS** — ✅ Excellent (100%): Management, protection, and regular rotation of digital keys, certificates, and other secrets is automated and persis... | 10/27 resources compliant, 10 unverified. | Verified: Secret '[resource]' has…
 - **Measures (validation objectives):**
   - KEYS: Validate existence of KMS Customer Managed Keys (CMKs) for centralized management.
   - ROTATION: Validate Secrets Manager entries (Look for 'RotationEnabled': true in the output).
@@ -669,7 +669,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-SVC-01
 - **NIST 800-53 controls:** cm-7.1, cm-12.1, ma-2, pl-8, sc-7, sc-39, si-2.2, si-4, sr-10
 - **Evaluation policy:** mode `capability`, pass threshold 80%
-- **Latest verdict:** **PASS** — ✅ Excellent (100%): Information resources are persistently evaluated for opportunities to improve security and those improvements are per... | 3/3 resources compliant. | Verified: Inspector actively scanning 30/63 resour…
+- **Latest verdict:** **PASS** — ✅ Excellent (100%): Information resources are persistently evaluated for opportunities to improve security and those improvements are per... | 3/3 resources compliant. | Verified: Inspector actively scanning 30/65 resour…
 - **Measures (validation objectives):**
   - EVALUATION: Validate that Inspector is actively scanning resources (The 'Persistent Evaluation').
   - IMPROVEMENT: Validate existence of custom Patch Baselines (The mechanism for 'Implementing Improvements').

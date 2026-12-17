@@ -1,9 +1,9 @@
 {
   "metadata": {
     "created_at": "2026-01-17T07:22:37.324152+00:00",
-    "last_updated": "2026-12-14T04:21:53.620866+00:00",
+    "last_updated": "2026-12-17T21:23:07.716464+00:00",
     "schema_version": "1.0.0",
-    "total_runs_processed": 3505,
+    "total_runs_processed": 3507,
     "backfill_complete": true,
     "backfill_since": "all time",
     "backfill_commits": 1256
@@ -31,19 +31,6 @@
         "KSI-CNA-02"
       ]
     },
-    "KSI-CNA-RVP": {
-      "ksi_id": "KSI-CNA-RVP",
-      "failed_at": "2026-06-15T21:32:05.248293+00:00",
-      "failed_commit": "7c45425353c738d0b9076222ff2a03bccb244011",
-      "reason": "Insufficient (80%): The effectiveness of protection against denial of service attacks and other unwanted activity for machine-based infor... | 4/6 resources compliant, 1 unverified. | Verified: WAF protection active: 1 Web ACL(s) configured for Layer 7 defense.; 1 load balancer(s) covered by AWS Shield Standard \u2014 automatic, always-on Layer 3/4 DDoS protection for all AWS load balancers (no subscription required; AWS baseline).; DNS resilience: 1 Route53 hosted zone(s) on AWS AnyCast network. | Failures: API stage throttle coverage 0% < target 100% (3/3 stages without throttle \u2014 sample: 30r7mtjz87:prod; 7d7pdwb9t3:Stage; 7d7pdwb9t3:prod). Bulk-API exfiltration risk. | Verdict: Score 80% below threshold 100% (4 pass / 1 fail / 0 warning / 1 unverified).",
-      "score": 80,
-      "resources_failed": 1,
-      "requirement": "The effectiveness of protection against denial of service attacks and other unwanted activity for machine-based information resources is persistently reviewed.",
-      "score_at_failure": 80,
-      "legacy_ksi_id": [
-        "KSI-CNA-05"
-      ]
-    },
     "KSI-CMT-VTD": {
       "ksi_id": "KSI-CMT-VTD",
       "failed_at": "2026-07-16T17:01:08.337310+00:00",
@@ -63,16 +50,6 @@
       "resources_failed": 1,
       "requirement": "Third party software information resources are automatically monitored for upstream vulnerabilities using mechanisms that may include contractual notification requirements or active monitoring services.",
       "score_at_failure": 91
-    },
-    "KSI-SVC-ASM": {
-      "ksi_id": "KSI-SVC-ASM",
-      "failed_at": "2026-08-24T17:54:59.440329+00:00",
-      "failed_commit": "5a1b2acee0701bba4acce65a465f586ae8142c31",
-      "reason": "Insufficient (83%): Management, protection, and regular rotation of digital keys, certificates, and other secrets is automated and persis... | 5/22 resources compliant, 10 unverified. | Verified: Secret '[resource]' has auto-rotation enabled.; ACM certificate for '*.[internal-domain]' (ISSUED).; CMK rotation rate 100% (17/17 keys rotating). |   ...and 1 more verification(s) | Failures: Secret '[resource]' has RotationEnabled=False \u2014 FedRAMP SC-12(c) requires rotation.; Secret '[resource]' has RotationEnabled=False \u2014 FedRAMP SC-12(c) requires rotation.; Secret '[resource]' has RotationEnabled=False \u2014 FedRAMP SC-12(c) requires rotation. |   ...and 3 more failure(s) | Warnings: 1/1 cert(s) expire within 30 days; healthy rate 0%. | Verdict: Operational metric(s) below target: cert_expiry_metrics",
-      "score": 83,
-      "resources_failed": 1,
-      "requirement": "Management, protection, and regular rotation of digital keys, certificates, and other secrets is automated and persistently reviewed.",
-      "score_at_failure": 83
     },
     "KSI-IAM-AAM": {
       "ksi_id": "KSI-IAM-AAM",
@@ -104,15 +81,15 @@
       "requirement": "The functionality and privileges for infrastructure and services are strictly defined.",
       "score_at_failure": 98
     },
-    "KSI-MLA-LET": {
-      "ksi_id": "KSI-MLA-LET",
-      "failed_at": "2026-11-13T20:39:27.680746+00:00",
-      "failed_commit": "1ef2a1717efd832f625890d93f3e6e065b0947ec",
-      "reason": "Insufficient (91%): A list of information resources and event types that will be logged, monitored, and audited is maintained and persist... | 11/12 resources compliant. | Verified: AWS Config recorder '[resource]' configured, recording all supported resource types.; Trail is Secure (Multi-Region, Validated, KMS-Encrypted, Global Events) [organization trail; CloudWatch Logs integrated \u2192 arn:aws:[redacted]; delivery role arn:aws:[redacted]; Log group '[resource]': retention 365d meets documented log retention policy (\u2265365d) (AWS-managed FIPS key). |   ...and 8 more verification(s) | Failures: RDS audit-log export rate 50% < target 100% (1/2 DB instances without audit log export \u2014 sample: saas-restore-test(sqlserver-se)). Bulk message-table reads leave no DB-side audit trail. | Verdict: Operational metric(s) below target: rds_audit_log_metrics",
-      "score": 91,
-      "resources_failed": 1,
-      "requirement": "A list of information resources and event types that will be logged, monitored, and audited is maintained and persistently reviewed to ensure these activities occur.",
-      "score_at_failure": 91
+    "KSI-IAM-SNU": {
+      "ksi_id": "KSI-IAM-SNU",
+      "failed_at": "2026-12-17T17:47:58.721004+00:00",
+      "failed_commit": "be0319066783c2ffef4048b9ea1c9dfd29bd75e9",
+      "reason": "Insufficient (97%): Appropriately secure authentication methods are used and persistently reviewed for non-user accounts and services. | 94/98 resources compliant, 1 unverified. | Verified: RBAC Active: 1 role(s); all 1 parsed trust policies scope assumption to specific principals (no open wildcard trust). | Warnings: Found 1 programmatic IAM users (no console). Recommend migrating service workloads to IAM roles.; Found 1 programmatic IAM users (no console). Recommend migrating service workloads to IAM roles. |   ...and 1 more warning(s) | Verdict: Score 97% below threshold 100% (94 pass / 0 fail / 2 warning / 1 unverified). The shortfall is 2 WARNING finding(s) with no FAILs: WARNING is a verified not-clean result and counts against the 100% threshold exactly as a FAIL does.",
+      "score": 97,
+      "resources_failed": 2,
+      "requirement": "Appropriately secure authentication methods are used and persistently reviewed for non-user accounts and services.",
+      "score_at_failure": 97
     }
   },
   "failure_history": [
@@ -7361,6 +7338,48 @@
       "remediated_at": "2026-12-07T16:36:22.502311+00:00",
       "remediation_commit": "fbe4834336dfa4dbd1935cc6722b16f4b4266305",
       "duration_hours": 141.64
+    },
+    {
+      "ksi_id": "KSI-CNA-RVP",
+      "failed_at": "2026-06-15T21:32:05.248293+00:00",
+      "failed_commit": "7c45425353c738d0b9076222ff2a03bccb244011",
+      "reason": "Insufficient (80%): The effectiveness of protection against denial of service attacks and other unwanted activity for machine-based infor... | 4/6 resources compliant, 1 unverified. | Verified: WAF protection active: 1 Web ACL(s) configured for Layer 7 defense.; 1 load balancer(s) covered by AWS Shield Standard \u2014 automatic, always-on Layer 3/4 DDoS protection for all AWS load balancers (no subscription required; AWS baseline).; DNS resilience: 1 Route53 hosted zone(s) on AWS AnyCast network. | Failures: API stage throttle coverage 0% < target 100% (3/3 stages without throttle \u2014 sample: 30r7mtjz87:prod; 7d7pdwb9t3:Stage; 7d7pdwb9t3:prod). Bulk-API exfiltration risk. | Verdict: Score 80% below threshold 100% (4 pass / 1 fail / 0 warning / 1 unverified).",
+      "score": 80,
+      "resources_failed": 1,
+      "requirement": "The effectiveness of protection against denial of service attacks and other unwanted activity for machine-based information resources is persistently reviewed.",
+      "score_at_failure": 80,
+      "legacy_ksi_id": [
+        "KSI-CNA-05"
+      ],
+      "remediated_at": "2026-12-17T17:47:58.721004+00:00",
+      "remediation_commit": "be0319066783c2ffef4048b9ea1c9dfd29bd75e9",
+      "duration_hours": 4436.26
+    },
+    {
+      "ksi_id": "KSI-MLA-LET",
+      "failed_at": "2026-11-13T20:39:27.680746+00:00",
+      "failed_commit": "1ef2a1717efd832f625890d93f3e6e065b0947ec",
+      "reason": "Insufficient (91%): A list of information resources and event types that will be logged, monitored, and audited is maintained and persist... | 11/12 resources compliant. | Verified: AWS Config recorder '[resource]' configured, recording all supported resource types.; Trail is Secure (Multi-Region, Validated, KMS-Encrypted, Global Events) [organization trail; CloudWatch Logs integrated \u2192 arn:aws:[redacted]; delivery role arn:aws:[redacted]; Log group '[resource]': retention 365d meets documented log retention policy (\u2265365d) (AWS-managed FIPS key). |   ...and 8 more verification(s) | Failures: RDS audit-log export rate 50% < target 100% (1/2 DB instances without audit log export \u2014 sample: saas-restore-test(sqlserver-se)). Bulk message-table reads leave no DB-side audit trail. | Verdict: Operational metric(s) below target: rds_audit_log_metrics",
+      "score": 91,
+      "resources_failed": 1,
+      "requirement": "A list of information resources and event types that will be logged, monitored, and audited is maintained and persistently reviewed to ensure these activities occur.",
+      "score_at_failure": 91,
+      "remediated_at": "2026-12-17T17:47:58.721004+00:00",
+      "remediation_commit": "be0319066783c2ffef4048b9ea1c9dfd29bd75e9",
+      "duration_hours": 813.14
+    },
+    {
+      "ksi_id": "KSI-SVC-ASM",
+      "failed_at": "2026-08-24T17:54:59.440329+00:00",
+      "failed_commit": "5a1b2acee0701bba4acce65a465f586ae8142c31",
+      "reason": "Insufficient (83%): Management, protection, and regular rotation of digital keys, certificates, and other secrets is automated and persis... | 5/22 resources compliant, 10 unverified. | Verified: Secret '[resource]' has auto-rotation enabled.; ACM certificate for '*.[internal-domain]' (ISSUED).; CMK rotation rate 100% (17/17 keys rotating). |   ...and 1 more verification(s) | Failures: Secret '[resource]' has RotationEnabled=False \u2014 FedRAMP SC-12(c) requires rotation.; Secret '[resource]' has RotationEnabled=False \u2014 FedRAMP SC-12(c) requires rotation.; Secret '[resource]' has RotationEnabled=False \u2014 FedRAMP SC-12(c) requires rotation. |   ...and 3 more failure(s) | Warnings: 1/1 cert(s) expire within 30 days; healthy rate 0%. | Verdict: Operational metric(s) below target: cert_expiry_metrics",
+      "score": 83,
+      "resources_failed": 1,
+      "requirement": "Management, protection, and regular rotation of digital keys, certificates, and other secrets is automated and persistently reviewed.",
+      "score_at_failure": 83,
+      "remediated_at": "2026-12-17T17:47:58.721004+00:00",
+      "remediation_commit": "be0319066783c2ffef4048b9ea1c9dfd29bd75e9",
+      "duration_hours": 2759.88
     }
   ],
   "ksi_stats": {
@@ -7394,10 +7413,10 @@
     },
     "KSI-CNA-RVP": {
       "total_failures": 10,
-      "total_remediations": 0,
-      "mttr_hours": 42.53,
+      "total_remediations": 1,
+      "mttr_hours": 530.73,
       "last_failure": "2026-07-06T17:51:14.723954+00:00",
-      "longest_outage_hours": 165.24,
+      "longest_outage_hours": 4436.26,
       "shortest_outage_hours": 0.29,
       "legacy_ksi_id": [
         "KSI-CNA-05"
@@ -7415,10 +7434,10 @@
       ]
     },
     "KSI-IAM-SNU": {
-      "total_failures": 10,
+      "total_failures": 11,
       "total_remediations": 1,
       "mttr_hours": 324.07,
-      "last_failure": "2026-07-06T17:51:14.723954+00:00",
+      "last_failure": "2026-12-17T17:47:58.721004+00:00",
       "longest_outage_hours": 2807.79,
       "shortest_outage_hours": 0.29,
       "legacy_ksi_id": [
@@ -7570,10 +7589,10 @@
     },
     "KSI-SVC-ASM": {
       "total_failures": 9,
-      "total_remediations": 8,
-      "mttr_hours": 49.16,
+      "total_remediations": 9,
+      "mttr_hours": 350.35,
       "last_failure": "2026-08-24T17:54:59.440329+00:00",
-      "longest_outage_hours": 156.9,
+      "longest_outage_hours": 2759.88,
       "shortest_outage_hours": 1.56,
       "legacy_ksi_id": [
         "KSI-SVC-06"
@@ -7812,10 +7831,10 @@
     },
     "KSI-MLA-LET": {
       "total_failures": 7,
-      "total_remediations": 6,
-      "mttr_hours": 7.08,
+      "total_remediations": 7,
+      "mttr_hours": 122.23,
       "last_failure": "2026-11-13T20:39:27.680746+00:00",
-      "longest_outage_hours": 34.15,
+      "longest_outage_hours": 813.14,
       "shortest_outage_hours": 0.57,
       "legacy_ksi_id": [
         "KSI-MLA-07"
