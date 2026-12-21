@@ -2,8 +2,8 @@
 
 **Rules baseline:** FedRAMP Consolidated Rules for 2026, v2026.10.13.01  
 **Certification Profile:** 20x · Program · Class C  
-**Latest automated validation run:** 2026-12-21T12:26:20.582542+00:00 (39 pass / 7 fail of 46)  
-**Generated:** 2026-12-21 12:26 UTC by `scripts/generate_ksi_traceability.py`
+**Latest automated validation run:** 2026-12-21T16:18:12.749513+00:00 (39 pass / 7 fail of 46)  
+**Generated:** 2026-12-21 16:18 UTC by `scripts/generate_ksi_traceability.py`
 
 Each entry traces the verbatim CR26 indicator statement to the measures that
 demonstrate it (curated CLI validations and their objectives), the evidence
@@ -365,7 +365,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-INR-02
 - **NIST 800-53 controls:** ir-3, ir-4, ir-4.1, ir-5, ir-8
 - **Evaluation policy:** mode `capability`, pass threshold 80%
-- **Latest verdict:** **PASS** — ✅ Excellent (90%): Past incidents are persistently reviewed for patterns or vulnerabilities that were not previously apparent or identif... | 10/14 resources compliant, 3 unverified. | Verified: Log group '[resource]': r…
+- **Latest verdict:** **PASS** — ✅ Excellent (90%): Past incidents are persistently reviewed for patterns or vulnerabilities that were not previously apparent or identif... | 10/15 resources compliant, 4 unverified. | Verified: Log group '[resource]': r…
 - **Measures (validation objectives):**
   - Validate existence of centralized CloudWatch Log Groups for security events.
   - Validate existence of immutable S3 storage for long-term incident retention.
@@ -382,7 +382,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-MLA-08
 - **NIST 800-53 controls:** si-11
 - **Evaluation policy:** mode `capability`, pass threshold 100%
-- **Latest verdict:** **PASS** — ✅ Excellent (100%): A least-privileged, role and attribute-based, and just-in-time access authorization model is used and persistently re... | 14/14 resources compliant. | Verified: Audit/compliance bucket present: '[res…
+- **Latest verdict:** **PASS** — ✅ Excellent (100%): A least-privileged, role and attribute-based, and just-in-time access authorization model is used and persistently re... | 15/15 resources compliant. | Verified: Audit/compliance bucket present: '[res…
 - **Measures (validation objectives):**
   - VAULT: Validate existence of compliance/security buckets.
   - LOCK: Validate existence of encryption keys.
