@@ -2,8 +2,8 @@
 
 **Rules baseline:** FedRAMP Consolidated Rules for 2026, v2026.10.13.01  
 **Certification Profile:** 20x · Program · Class C  
-**Latest automated validation run:** 2026-12-22T00:29:57.444115+00:00 (39 pass / 7 fail of 46)  
-**Generated:** 2026-12-22 00:30 UTC by `scripts/generate_ksi_traceability.py`
+**Latest automated validation run:** 2026-12-22T04:21:40.823595+00:00 (40 pass / 6 fail of 46)  
+**Generated:** 2026-12-22 04:21 UTC by `scripts/generate_ksi_traceability.py`
 
 Each entry traces the verbatim CR26 indicator statement to the measures that
 demonstrate it (curated CLI validations and their objectives), the evidence
@@ -305,7 +305,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-IAM-03
 - **NIST 800-53 controls:** ac-2, ac-2.2, ac-4, ac-6.5, ia-3, ia-5.2, ra-5.5
 - **Evaluation policy:** mode `capability`, pass threshold 100%
-- **Latest verdict:** **FAIL** — ❌ Insufficient (97%): Appropriately secure authentication methods are used and persistently reviewed for non-user accounts and services. | 94/98 resources compliant, 1 unverified. | Verified: RBAC Active: 1 role(s); all …
+- **Latest verdict:** **PASS** — ✅ Excellent (100%): Appropriately secure authentication methods are used and persistently reviewed for non-user accounts and services. | 94/96 resources compliant, 1 unverified. | Verified: RBAC Active: 1 role(s); all 1 …
 - **Measures (validation objectives):**
   - Validate Trust Policies for CUSTOMER managed roles only.
   - Validate Service Accounts (Bots) that do not have console access (should rely on keys/roles).
