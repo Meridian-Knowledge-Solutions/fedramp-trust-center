@@ -2,8 +2,8 @@
 
 **Rules baseline:** FedRAMP Consolidated Rules for 2026, v2026.10.13.01  
 **Certification Profile:** 20x · Program · Class C  
-**Latest automated validation run:** 2026-12-23T12:24:40.314974+00:00 (41 pass / 5 fail of 46)  
-**Generated:** 2026-12-23 12:24 UTC by `scripts/generate_ksi_traceability.py`
+**Latest automated validation run:** 2026-12-23T19:03:00.800319+00:00 (41 pass / 5 fail of 46)  
+**Generated:** 2026-12-23 19:03 UTC by `scripts/generate_ksi_traceability.py`
 
 Each entry traces the verbatim CR26 indicator statement to the measures that
 demonstrate it (curated CLI validations and their objectives), the evidence
@@ -109,7 +109,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-CNA-04
 - **NIST 800-53 controls:** cm-2, si-3
 - **Evaluation policy:** mode `capability`, pass threshold 100%
-- **Latest verdict:** **FAIL** — ❌ Insufficient (98%): The functionality and privileges for infrastructure and services are strictly defined. | 96/98 resources compliant. | Verified: Verified: Governance document '[resource]' is substantive (1070 bytes,…
+- **Latest verdict:** **FAIL** — ❌ Insufficient (98%): The functionality and privileges for infrastructure and services are strictly defined. | 97/99 resources compliant. | Verified: Verified: Governance document '[resource]' is substantive (1070 bytes,…
 - **Measures (validation objectives):**
   - IMMUTABILITY: Validate the documented immutable-infrastructure methodology — all production changes via version-controlled Terraform (state in S3 with versioning + DynamoDB state locking, PR-reviewed plan/apply, change tracked in git history). The Terraform state itself lives in the mks-states bucket in a SEPARATE AWS account (cross-account, not readable by the validation role); the immutable-IaC methodology is evidenced as code in governance/. [Policy-as-code home: governance/ in this git repository; validated via GitHub contents API.]
   - FUNCTIONALITY: Check for Security Groups allowing 'All Traffic' (-1). Absence of these proves strictly defined network functionality.
@@ -140,7 +140,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-CNA-07
 - **NIST 800-53 controls:** ac-17.3, cm-2, pl-10
 - **Evaluation policy:** mode `capability`, pass threshold 100%
-- **Latest verdict:** **PASS** — ✅ Excellent (100%): The use and configuration of third-party machine-based information resources is persistently compared against the ori... | 45/45 resources compliant. | Verified: Verified: Active & Compliant; Verified…
+- **Latest verdict:** **PASS** — ✅ Excellent (100%): The use and configuration of third-party machine-based information resources is persistently compared against the ori... | 47/47 resources compliant. | Verified: Verified: Active & Compliant; Verified…
 - **Measures (validation objectives):**
   - BASELINE: Measure legacy compute footprint (Denominator) to compare against managed service adoption.
   - ACCELERATOR: Validate adoption of serverless compute (High Impact).
@@ -158,7 +158,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-CNA-02
 - **NIST 800-53 controls:** ac-17.3, ac-18.1, ac-18.3, ac-20.1, ca-9, sc-7.3, sc-7.4, sc-7.5, sc-7.8, sc-8, sc-10, si-10, si-11, si-16
 - **Evaluation policy:** mode `capability`, pass threshold 100%
-- **Latest verdict:** **FAIL** — ❌ Insufficient (95%): Machine-based information resources are persistently reviewed to ensure they have a minimal attack surface and that l... | 23/25 resources compliant. | Verified: Private Subnet: '[resource]' has pub…
+- **Latest verdict:** **FAIL** — ❌ Insufficient (96%): Machine-based information resources are persistently reviewed to ensure they have a minimal attack surface and that l... | 24/26 resources compliant. | Verified: Private Subnet: '[resource]' has pub…
 - **Measures (validation objectives):**
   - ATTACK SURFACE: Validate the existence of Private Subnets (where Public IP mapping is disabled).
   - LATERAL MOVEMENT: Validate Security Groups that allow access ONLY from other specific Security Groups (Tiered Security), rather than broad IP ranges.
@@ -173,7 +173,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-CNA-06
 - **NIST 800-53 controls:** —
 - **Evaluation policy:** mode `capability`, pass threshold 100%
-- **Latest verdict:** **PASS** — ✅ Excellent (100%): Machine-based information resources are persistently reviewed to ensure they are appropriately optimized for high ava... | 7/7 resources compliant. | Verified: Load Balancer '[resource]' spans 2 AZs.;…
+- **Latest verdict:** **PASS** — ✅ Excellent (100%): Machine-based information resources are persistently reviewed to ensure they are appropriately optimized for high ava... | 9/9 resources compliant. | Verified: Load Balancer '[resource]' spans 2 AZs.;…
 - **Measures (validation objectives):**
   - NETWORK HA: Validate that Load Balancers are configured across multiple Availability Zones.
   - DATABASE HA: Validate that critical RDS instances have Multi-AZ enabled for automatic failover.
@@ -188,7 +188,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-CNA-01
 - **NIST 800-53 controls:** ac-17.3, ca-9, cm-7.1, sc-7.5, si-8
 - **Evaluation policy:** mode `capability`, pass threshold 100%
-- **Latest verdict:** **FAIL** — ❌ Insufficient (85%): Machine-based information resources are persistently reviewed to ensure they are appropriately configured to limit in... | 6/7 resources compliant. | Verified: SG '[resource]' properly limits traffi…
+- **Latest verdict:** **PASS** — ✅ Excellent (100%): Machine-based information resources are persistently reviewed to ensure they are appropriately configured to limit in... | 7/7 resources compliant. | Verified: SG '[resource]' properly limits traffic …
 - **Measures (validation objectives):**
   - BASELINE: Validate that the 'default' VPC Security Group restricts all traffic (Best practice is to leave this empty/unused).
   - ACTIVE CONTROLS: Validate a sample of active Security Groups to verify specific port restrictions (Limit Inbound).
@@ -203,7 +203,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-CNA-05
 - **NIST 800-53 controls:** sc-5, si-8, si-8.2
 - **Evaluation policy:** mode `capability`, pass threshold 100%
-- **Latest verdict:** **PASS** — ✅ Excellent (100%): The effectiveness of protection against denial of service attacks and other unwanted activity for machine-based infor... | 7/8 resources compliant, 1 unverified. | Verified: WAF protection active: 1 W…
+- **Latest verdict:** **PASS** — ✅ Excellent (100%): The effectiveness of protection against denial of service attacks and other unwanted activity for machine-based infor... | 9/10 resources compliant, 1 unverified. | Verified: WAF protection active: 1 …
 - **Measures (validation objectives):**
   - DDOS LAYER 7: Validate existence of Web Application Firewalls (WAF) to block malicious requests.
   - DDOS LAYER 3/4 (Shield): Validate Load Balancers. AWS Shield Standard provides automatic, always-on Layer 3/4 DDoS protection for every ALB/NLB at no cost — load balancers ARE the protected perimeter. (No per-resource subscription exists for Shield Standard; this is the AWS baseline.)
@@ -220,7 +220,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-CNA-03
 - **NIST 800-53 controls:** ac-12, ac-17.3, ca-9, sc-4, sc-7, sc-7.7, sc-8, sc-10
 - **Evaluation policy:** mode `capability`, pass threshold 100%
-- **Latest verdict:** **PASS** — ✅ Excellent (100%): Logical networking and related capabilities are used and persistently reviewed to enforce traffic flow controls. | 10/14 resources compliant, 4 unverified. | Verified: VPC Endpoint '[resource] (us-eas…
+- **Latest verdict:** **PASS** — ✅ Excellent (100%): Logical networking and related capabilities are used and persistently reviewed to enforce traffic flow controls. | 10/16 resources compliant, 6 unverified. | Verified: VPC Endpoint '[resource] (us-eas…
 - **Measures (validation objectives):**
   - PRIVATE FLOW: Validate existence of VPC Endpoints, ensuring traffic to services like S3/DynamoDB bypasses the public internet.
   - EGRESS CONTROL: Validate active NAT Gateways. This proves instances in private subnets route outbound traffic centrally, rather than having individual Public IPs.
@@ -305,7 +305,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-IAM-03
 - **NIST 800-53 controls:** ac-2, ac-2.2, ac-4, ac-6.5, ia-3, ia-5.2, ra-5.5
 - **Evaluation policy:** mode `capability`, pass threshold 100%
-- **Latest verdict:** **PASS** — ✅ Excellent (100%): Appropriately secure authentication methods are used and persistently reviewed for non-user accounts and services. | 94/96 resources compliant, 1 unverified. | Verified: RBAC Active: 1 role(s); all 1 …
+- **Latest verdict:** **PASS** — ✅ Excellent (100%): Appropriately secure authentication methods are used and persistently reviewed for non-user accounts and services. | 95/97 resources compliant, 1 unverified. | Verified: RBAC Active: 1 role(s); all 1 …
 - **Measures (validation objectives):**
   - Validate Trust Policies for CUSTOMER managed roles only.
   - Validate Service Accounts (Bots) that do not have console access (should rely on keys/roles).
@@ -428,7 +428,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-MLA-01
 - **NIST 800-53 controls:** ac-17.1, ac-20.1, au-2, au-3, au-3.1, au-4, au-5, au-6.1, au-6.3, au-7, au-7.1, au-8, au-9, au-11, ir-4.1, si-4.2, si-4.4, si-7.7
 - **Evaluation policy:** mode `output`, pass threshold 100%, required operational metrics: trail_logging_metrics, s3_logging_coverage_metrics, alb_access_log_metrics
-- **Latest verdict:** **PASS** — ✅ Excellent (100%): A Security Information and Event Management (SIEM) or similar system(s) is used and persistently reviewed for central... | 4/5 resources compliant, 1 unverified. | Verified: Trail is Secure (Multi-Reg…
+- **Latest verdict:** **FAIL** — ❌ Insufficient (75%): A Security Information and Event Management (SIEM) or similar system(s) is used and persistently reviewed for central... | 3/5 resources compliant, 1 unverified. | Verified: Trail is Secure (Multi-R…
 - **Measures (validation objectives):**
   - PRIMARY: Validate existence and configuration of the CloudTrail trail.
   - STATUS: Confirm CloudTrail is actually 'IsLogging': true. Uses TrailARN to avoid naming conflicts. Mode 2 (operational effectiveness) — TrailLoggingMetricsPrimitive computes logging_rate as % of trails with IsLogging=true; KSI-MLA-01 target is 100%.
@@ -714,7 +714,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-SVC-02
 - **NIST 800-53 controls:** ac-1, ac-17.2, cp-9.8, sc-8, sc-8.1, sc-13, sc-20, sc-21, sc-22, sc-23, sc-28, sc-28.1
 - **Evaluation policy:** mode `output`, pass threshold 100%, required operational metrics: tls_listener_metrics
-- **Latest verdict:** **PASS** — ✅ Excellent (100%): Information is encrypted or otherwise secured from unwanted access or modification. | 10/10 resources compliant. | Verified: ACM certificate for '*.[internal-domain]' (ISSUED).; ACM certificate for '[…
+- **Latest verdict:** **PASS** — ✅ Excellent (100%): Information is encrypted or otherwise secured from unwanted access or modification. | 12/12 resources compliant. | Verified: ACM certificate for '*.[internal-domain]' (ISSUED).; ACM certificate for '[…
 - **Measures (validation objectives):**
   - KEYS: Validate existence of active, issued TLS certificates.
   - GATEKEEPERS: per-load-balancer TLS enforcement. Correlates each LB with its listeners so every LB row is evaluable (_eval_lb_tls: FAIL on any non-TLS listener, unverified when dormant). Replaces the bare name/scheme rows that fell to the 'no evaluator mapped' unverified fallback - 4 of SVC-SIN's 5 unverified rows. Aggregate TLS rate is still measured by tls_listener_metrics; this adds per-resource depth. Wording here deliberately avoids evaluator note-routing keywords.
@@ -731,7 +731,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-SVC-09
 - **NIST 800-53 controls:** sc-23, si-7.1
 - **Evaluation policy:** mode `capability`, pass threshold 100%
-- **Latest verdict:** **PASS** — ✅ Excellent (100%): The authenticity and integrity of communications between machine-based information resources is persistently validate... | 11/15 resources compliant, 4 unverified. | Verified: Listener 'arn:aws:[redac…
+- **Latest verdict:** **PASS** — ✅ Excellent (100%): The authenticity and integrity of communications between machine-based information resources is persistently validate... | 15/21 resources compliant, 6 unverified. | Verified: Listener 'arn:aws:[redac…
 - **Measures (validation objectives):**
   - ENFORCERS: Identify active Load Balancers handling traffic.
   - VALIDATION: Verify that listeners are enforcing HTTPS/TLS with specific SSL Policies (authenticity/integrity checks).
