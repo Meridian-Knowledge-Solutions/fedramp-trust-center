@@ -1,9 +1,9 @@
 {
   "metadata": {
     "created_at": "2026-01-17T07:22:37.324152+00:00",
-    "last_updated": "2026-12-23T16:24:16.628457+00:00",
+    "last_updated": "2026-12-23T19:03:01.264532+00:00",
     "schema_version": "1.0.0",
-    "total_runs_processed": 3549,
+    "total_runs_processed": 3550,
     "backfill_complete": true,
     "backfill_since": "all time",
     "backfill_commits": 1256
@@ -51,16 +51,6 @@
       "requirement": "Third party software information resources are automatically monitored for upstream vulnerabilities using mechanisms that may include contractual notification requirements or active monitoring services.",
       "score_at_failure": 91
     },
-    "KSI-CNA-RNT": {
-      "ksi_id": "KSI-CNA-RNT",
-      "failed_at": "2026-10-21T20:38:51.891494+00:00",
-      "failed_commit": "e776aa98bf96b845b435a458e838a99130777158",
-      "reason": "Insufficient (85%): Machine-based information resources are persistently reviewed to ensure they are appropriately configured to limit in... | 6/7 resources compliant. | Verified: SG '[resource]' properly limits traffic \u2014 no world exposure, no broad CIDRs [egress restricted].; SG '[resource]' properly limits traffic \u2014 no world exposure, no broad CIDRs [11 scoped internal-CIDR rule(s); egress restricted].; SG '[resource]' properly limits traffic \u2014 no world exposure, no broad CIDRs [1 [security-group] reference(s); egress unrestricted (0.0.0.0/0)]. |   ...and 3 more verification(s) | Warnings: SG '[resource]' allows all-protocol/all-port traffic from broad internal CIDRs ([internal-cidr] ([protocol-ports]), [internal-cidr] (-1 All-All)). FedRAMP best practice: scope these to specific ports or use [security-group] references. | Verdict: Score 85% below threshold 100% (6 pass / 0 fail / 1 warning / 0 unverified). The shortfall is 1 WARNING finding(s) with no FAILs: WARNING is a verified not-clean result and counts against the 100% threshold exactly as a FAIL does.",
-      "score": 85,
-      "resources_failed": 1,
-      "requirement": "Machine-based information resources are persistently reviewed to ensure they are appropriately configured to limit inbound and outbound network traffic.",
-      "score_at_failure": 85
-    },
     "KSI-CNA-DFP": {
       "ksi_id": "KSI-CNA-DFP",
       "failed_at": "2026-11-12T20:33:49.936264+00:00",
@@ -70,6 +60,16 @@
       "resources_failed": 1,
       "requirement": "The functionality and privileges for infrastructure and services are strictly defined.",
       "score_at_failure": 98
+    },
+    "KSI-MLA-OSM": {
+      "ksi_id": "KSI-MLA-OSM",
+      "failed_at": "2026-12-23T19:03:00.800319+00:00",
+      "failed_commit": "fbeb0472d9a312966043b94faef18094db0a9641",
+      "reason": "Insufficient (75%): A Security Information and Event Management (SIEM) or similar system(s) is used and persistently reviewed for central... | 3/5 resources compliant, 1 unverified. | Verified: Trail is Secure (Multi-Region, Validated, KMS-Encrypted, Global Events) [organization trail; CloudWatch Logs integrated \u2192 arn:aws:[redacted]; delivery role arn:aws:[redacted]; Trail logging rate 100% (1/1 trails actively logging).; S3 access-logging rate 100% (12 buckets covered). | Failures: ALB access-log rate 67% < target 100% (2/6 ALBs without S3 access logs). | Verdict: Operational metric(s) below target: alb_access_log_metrics",
+      "score": 75,
+      "resources_failed": 1,
+      "requirement": "A Security Information and Event Management (SIEM) or similar system(s) is used and persistently reviewed for centralized, tamper-resistant logging of events, activities, and changes.",
+      "score_at_failure": 75
     }
   },
   "failure_history": [
@@ -7386,6 +7386,19 @@
       "remediated_at": "2026-12-22T16:21:04.580538+00:00",
       "remediation_commit": "6a335c17cd9f106c9fd83cd40641bd0b76e8a6e7",
       "duration_hours": 2174.03
+    },
+    {
+      "ksi_id": "KSI-CNA-RNT",
+      "failed_at": "2026-10-21T20:38:51.891494+00:00",
+      "failed_commit": "e776aa98bf96b845b435a458e838a99130777158",
+      "reason": "Insufficient (85%): Machine-based information resources are persistently reviewed to ensure they are appropriately configured to limit in... | 6/7 resources compliant. | Verified: SG '[resource]' properly limits traffic \u2014 no world exposure, no broad CIDRs [egress restricted].; SG '[resource]' properly limits traffic \u2014 no world exposure, no broad CIDRs [11 scoped internal-CIDR rule(s); egress restricted].; SG '[resource]' properly limits traffic \u2014 no world exposure, no broad CIDRs [1 [security-group] reference(s); egress unrestricted (0.0.0.0/0)]. |   ...and 3 more verification(s) | Warnings: SG '[resource]' allows all-protocol/all-port traffic from broad internal CIDRs ([internal-cidr] ([protocol-ports]), [internal-cidr] (-1 All-All)). FedRAMP best practice: scope these to specific ports or use [security-group] references. | Verdict: Score 85% below threshold 100% (6 pass / 0 fail / 1 warning / 0 unverified). The shortfall is 1 WARNING finding(s) with no FAILs: WARNING is a verified not-clean result and counts against the 100% threshold exactly as a FAIL does.",
+      "score": 85,
+      "resources_failed": 1,
+      "requirement": "Machine-based information resources are persistently reviewed to ensure they are appropriately configured to limit inbound and outbound network traffic.",
+      "score_at_failure": 85,
+      "remediated_at": "2026-12-23T19:03:00.800319+00:00",
+      "remediation_commit": "fbeb0472d9a312966043b94faef18094db0a9641",
+      "duration_hours": 1510.4
     }
   ],
   "ksi_stats": {
@@ -7451,10 +7464,10 @@
       ]
     },
     "KSI-MLA-OSM": {
-      "total_failures": 16,
+      "total_failures": 17,
       "total_remediations": 3,
       "mttr_hours": 217.47,
-      "last_failure": "2026-12-01T18:58:07.748984+00:00",
+      "last_failure": "2026-12-23T19:03:00.800319+00:00",
       "longest_outage_hours": 2687.63,
       "shortest_outage_hours": 0.29,
       "legacy_ksi_id": [
@@ -7650,10 +7663,10 @@
     },
     "KSI-CNA-RNT": {
       "total_failures": 13,
-      "total_remediations": 12,
-      "mttr_hours": 132.65,
+      "total_remediations": 13,
+      "mttr_hours": 238.63,
       "last_failure": "2026-10-21T20:38:51.891494+00:00",
-      "longest_outage_hours": 907.95,
+      "longest_outage_hours": 1510.4,
       "shortest_outage_hours": 0.29,
       "legacy_ksi_id": [
         "KSI-CNA-01"
