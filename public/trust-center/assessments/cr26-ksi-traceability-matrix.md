@@ -2,8 +2,8 @@
 
 **Rules baseline:** FedRAMP Consolidated Rules for 2026, v2026.10.13.01  
 **Certification Profile:** 20x · Program · Class C  
-**Latest automated validation run:** 2026-12-26T04:18:18.810645+00:00 (41 pass / 5 fail of 46)  
-**Generated:** 2026-12-26 04:18 UTC by `scripts/generate_ksi_traceability.py`
+**Latest automated validation run:** 2026-12-26T07:16:10.073839+00:00 (40 pass / 6 fail of 46)  
+**Generated:** 2026-12-26 07:16 UTC by `scripts/generate_ksi_traceability.py`
 
 Each entry traces the verbatim CR26 indicator statement to the measures that
 demonstrate it (curated CLI validations and their objectives), the evidence
@@ -650,7 +650,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-SVC-06
 - **NIST 800-53 controls:** ac-17.2, ia-5.2, ia-5.6, sc-12, sc-17
 - **Evaluation policy:** mode `output`, pass threshold 100%, required operational metrics: kms_rotation_metrics, cert_expiry_metrics, secret_rotation_metrics
-- **Latest verdict:** **PASS** — ✅ Excellent (100%): Management, protection, and regular rotation of digital keys, certificates, and other secrets is automated and persis... | 10/27 resources compliant, 10 unverified. | Verified: Secret '[resource]' has…
+- **Latest verdict:** **FAIL** — ❌ Insufficient (71%): Management, protection, and regular rotation of digital keys, certificates, and other secrets is automated and persis... | 10/31 resources compliant, 10 unverified. | Verified: Secret '[resource]' h…
 - **Measures (validation objectives):**
   - KEYS: Validate existence of KMS Customer Managed Keys (CMKs) for centralized management.
   - ROTATION: Validate Secrets Manager entries (Look for 'RotationEnabled': true in the output).
@@ -659,6 +659,7 @@ pre-CR26 assessment history.
   - Phase 4: KMS key rotation status — KeyRotationEnabled must be true for CMKs. Mode 2 (operational effectiveness) — KMSRotationMetricsPrimitive computes rotation_rate as % of CMKs with KeyRotationEnabled=true; KSI-SVC-06 target is 100% (FedRAMP SC-12 expectation).
   - Mode 2 — CertExpiryCoverageMetrics computes healthy_rate as % of ACM certs >30d from expiry (vectors 1, 8). Expired cert FAILs immediately; certs <30d trigger WARNING. Target 100%. Also captures Type, RenewalEligibility and RenewalSummary so an ACM-managed cert pending auto-renewal is distinguishable from an imported cert that genuinely needs manual rotation.
   - Mode 2 — SecretRotationMetrics computes rotation_rate as % of Secrets Manager secrets with RotationEnabled=true (vector 7 / supply-chain hygiene). Target 100% on secrets feeding production CI/CD and DB credentials.
+  - Trust-center API Lambdas must expose only secret NAMES (TOKEN_SECRET_ID / FEDRAMP_SECRET_ID) in their configured environment, never secret values (PT-2026-001-F01; cleartext TOKEN_SECRET removed by the 2026-09-15 Secrets Manager migration in aws_trust_center). Keys-only query by construction: values are never read.
 - **Evidence artifacts:** 7 files under `evidence_v2/KSI-SVC-ASM/` (plus `cli_output.json`, `evidence_index.json`)
 - **Measure-to-statement rationale:** Validates Automated Secret Lifecycle. Checks for: 1) KMS Keys (Encryption Foundation), 2) Secrets Manager (Automated Rotation of credentials), and 3) ACM Certificates (Automated Renewal of TLS identities).
 
