@@ -1378,6 +1378,11 @@
         "service": "secret_rotation_metrics",
         "note": "Mode 2 \u2014 SecretRotationMetrics computes rotation_rate as % of Secrets Manager secrets with RotationEnabled=true (vector 7 / supply-chain hygiene). Target 100% on secrets feeding production CI/CD and DB credentials.",
         "expected_output": "Per-secret rotation status; primitive computes rotation_rate, lists secrets_without_rotation"
+      },
+      {
+        "command": "OUT=$(for fn in fedramp-agency-registration fedramp-email-verification fedramp-inventory-access fedramp-package-access; do aws lambda get-function-configuration --function-name \"$fn\" --query '{function:FunctionName, envKeys:Environment.Variables | keys(@)}' --output json || printf '{\"function\": \"%s\", \"error\": \"not retrievable\"}\\n' \"$fn\"; done) || exit 1; printf '%s\\n' \"$OUT\" | jq -s '{TrustCenterApiLambdaEnvKeys: .}'",
+        "note": "Trust-center API Lambdas must expose only secret NAMES (TOKEN_SECRET_ID / FEDRAMP_SECRET_ID) in their configured environment, never secret values (PT-2026-001-F01; cleartext TOKEN_SECRET removed by the 2026-09-15 Secrets Manager migration in aws_trust_center). Keys-only query by construction: values are never read.",
+        "expected_output": "envKeys contain *_ID names only; TOKEN_SECRET / FEDRAMP_SECRET must NOT appear (IA-5, SC-28)"
       }
     ],
     "artifact_evidence_paths": [
