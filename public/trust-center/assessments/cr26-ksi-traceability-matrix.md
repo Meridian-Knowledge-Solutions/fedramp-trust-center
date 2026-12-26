@@ -2,8 +2,8 @@
 
 **Rules baseline:** FedRAMP Consolidated Rules for 2026, v2026.10.13.01  
 **Certification Profile:** 20x · Program · Class C  
-**Latest automated validation run:** 2026-12-25T20:20:34.755920+00:00 (41 pass / 5 fail of 46)  
-**Generated:** 2026-12-25 20:20 UTC by `scripts/generate_ksi_traceability.py`
+**Latest automated validation run:** 2026-12-26T00:33:28.967025+00:00 (41 pass / 5 fail of 46)  
+**Generated:** 2026-12-26 00:33 UTC by `scripts/generate_ksi_traceability.py`
 
 Each entry traces the verbatim CR26 indicator statement to the measures that
 demonstrate it (curated CLI validations and their objectives), the evidence
@@ -90,7 +90,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-CMT-03
 - **NIST 800-53 controls:** cm-3, cm-3.2, cm-4.2, si-2
 - **Evaluation policy:** mode `output`, pass threshold 100%, required operational metrics: change_metrics
-- **Latest verdict:** **FAIL** — ❌ Insufficient (87%): Persistent testing and validation of changes throughout deployment is automated. | 7/8 resources compliant. | Verified: AWS Config recorder '[resource]' configured, recording a scoped resource set.;…
+- **Latest verdict:** **FAIL** — ❌ Insufficient (100%): Persistent testing and validation of changes throughout deployment is automated. | 7/8 resources compliant, 1 unverified. | Verified: AWS Config recorder '[resource]' configured, recording a scoped…
 - **Measures (validation objectives):**
   - MONITOR: Validate that the Configuration Recorder is recording (The engine for persistent validation).
   - VALIDATION: Validate existence of active Config Rules that enforce security policies on live resources.
@@ -767,7 +767,7 @@ CR26. Their automated validations continue to run and publish into the
 - **FRR-CDS** (legacy KSI-AFR-03): PASS — 2 validation command(s); Determine how authorization data will be shared in alignment with the ADS standard.
 - **FRR-VDR** (legacy KSI-AFR-04): PASS — 3 validation command(s); Document the vulnerability detection and response methodology.
 - **FRR-SCN** (legacy KSI-AFR-05): PASS — 2 validation command(s); Verify SCN procedures are documented and active change tracking is maintained.
-- **FRR-CCM** (legacy KSI-AFR-06): FAIL — 2 validation command(s); Maintain a plan and process for providing Ongoing Authorization Reports and Quarterly Reviews.
+- **FRR-CCM** (legacy KSI-AFR-06): PASS — 2 validation command(s); Maintain a plan and process for providing Ongoing Authorization Reports and Quarterly Reviews.
 - **FRR-SCG** (legacy KSI-AFR-07): PASS — 1 validation command(s); Document the secure configuration baseline for the cloud service offering.
 - **FRR-AFC** (legacy KSI-AFR-08): PASS — 2 validation command(s); Operate a secure inbox to receive critical communication from FedRAMP and other government entities.
 - **FRR-SDR** (legacy KSI-AFR-09): n/a — 2 validation command(s); Persistently validate security posture using automated pipelines.
