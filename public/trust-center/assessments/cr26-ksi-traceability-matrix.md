@@ -2,8 +2,8 @@
 
 **Rules baseline:** FedRAMP Consolidated Rules for 2026, v2026.10.13.01  
 **Certification Profile:** 20x · Program · Class C  
-**Latest automated validation run:** 2026-12-26T20:19:33.433789+00:00 (40 pass / 6 fail of 46)  
-**Generated:** 2026-12-26 20:19 UTC by `scripts/generate_ksi_traceability.py`
+**Latest automated validation run:** 2026-12-26T20:40:53.333265+00:00 (41 pass / 5 fail of 46)  
+**Generated:** 2026-12-26 20:41 UTC by `scripts/generate_ksi_traceability.py`
 
 Each entry traces the verbatim CR26 indicator statement to the measures that
 demonstrate it (curated CLI validations and their objectives), the evidence
@@ -650,7 +650,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-SVC-06
 - **NIST 800-53 controls:** ac-17.2, ia-5.2, ia-5.6, sc-12, sc-17
 - **Evaluation policy:** mode `output`, pass threshold 100%, required operational metrics: kms_rotation_metrics, cert_expiry_metrics, secret_rotation_metrics
-- **Latest verdict:** **FAIL** — ❌ Insufficient (71%): Management, protection, and regular rotation of digital keys, certificates, and other secrets is automated and persis... | 10/31 resources compliant, 10 unverified. | Verified: Secret '[resource]' h…
+- **Latest verdict:** **PASS** — ✅ Excellent (100%): Management, protection, and regular rotation of digital keys, certificates, and other secrets is automated and persis... | 14/31 resources compliant, 10 unverified. | Verified: Secret '[resource]' has…
 - **Measures (validation objectives):**
   - KEYS: Validate existence of KMS Customer Managed Keys (CMKs) for centralized management.
   - ROTATION: Validate Secrets Manager entries (Look for 'RotationEnabled': true in the output).
