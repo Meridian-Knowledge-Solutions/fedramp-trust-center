@@ -2,8 +2,8 @@
 
 **Rules baseline:** FedRAMP Consolidated Rules for 2026, v2026.10.13.01  
 **Certification Profile:** 20x · Program · Class C  
-**Latest automated validation run:** 2026-12-31T20:22:33.689501+00:00 (42 pass / 4 fail of 46)  
-**Generated:** 2026-12-31 20:22 UTC by `scripts/generate_ksi_traceability.py`
+**Latest automated validation run:** 2026-12-31T22:32:42.834857+00:00 (42 pass / 4 fail of 46)  
+**Generated:** 2026-12-31 22:32 UTC by `scripts/generate_ksi_traceability.py`
 
 Each entry traces the verbatim CR26 indicator statement to the measures that
 demonstrate it (curated CLI validations and their objectives), the evidence
@@ -90,7 +90,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-CMT-03
 - **NIST 800-53 controls:** cm-3, cm-3.2, cm-4.2, si-2
 - **Evaluation policy:** mode `output`, pass threshold 100%, required operational metrics: change_metrics
-- **Latest verdict:** **FAIL** — ❌ Insufficient (100%): Persistent testing and validation of changes throughout deployment is automated. | 7/8 resources compliant, 1 unverified. | Verified: AWS Config recorder '[resource]' configured, recording a scoped…
+- **Latest verdict:** **FAIL** — ❌ Insufficient (87%): Persistent testing and validation of changes throughout deployment is automated. | 7/8 resources compliant. | Verified: AWS Config recorder '[resource]' configured, recording a scoped resource set.;…
 - **Measures (validation objectives):**
   - MONITOR: Validate that the Configuration Recorder is recording (The engine for persistent validation).
   - VALIDATION: Validate existence of active Config Rules that enforce security policies on live resources.
@@ -553,7 +553,7 @@ pre-CR26 assessment history.
 - **Legacy source(s):** KSI-RPL-02
 - **NIST 800-53 controls:** cp-2, cp-2.1, cp-2.3, cp-4.1, cp-6, cp-6.1, cp-6.3, cp-7, cp-7.1, cp-7.2, cp-7.3, cp-8, cp-8.1, cp-8.2, cp-10, cp-10.2
 - **Evaluation policy:** mode `output`, pass threshold 100%, required operational metrics: backup_metrics
-- **Latest verdict:** **PASS** — ✅ Excellent (100%): The alignment of recovery plans with defined recovery objectives is persistently reviewed. | 2/2 resources compliant. | Verified: Verified: Governance document '[resource]' is substantive (1610 bytes,…
+- **Latest verdict:** **PASS** — ✅ Excellent (100%): The alignment of recovery plans with defined recovery objectives is persistently reviewed. | 2/2 resources compliant. | Verified: Verified: Governance document '[resource]' is substantive (2184 bytes,…
 - **Measures (validation objectives):**
   - GOVERNANCE: Validate existence of the defined Recovery Plan. [Policy-as-code home: governance/ in this git repository — machine-readable markdown, change requires a commit; validated via GitHub contents API.]
   - EXECUTION: Validate that backup jobs are successfully completing (Proof of Maintenance).
