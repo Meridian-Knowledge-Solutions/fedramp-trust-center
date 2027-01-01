@@ -2,8 +2,8 @@
 
 **Rules baseline:** FedRAMP Consolidated Rules for 2026, v2026.10.13.01  
 **Certification Profile:** 20x · Program · Class C  
-**Latest automated validation run:** 2027-01-01T00:32:57.427106+00:00 (42 pass / 4 fail of 46)  
-**Generated:** 2027-01-01 00:33 UTC by `scripts/generate_ksi_traceability.py`
+**Latest automated validation run:** 2027-01-01T04:18:10.687783+00:00 (42 pass / 4 fail of 46)  
+**Generated:** 2027-01-01 04:18 UTC by `scripts/generate_ksi_traceability.py`
 
 Each entry traces the verbatim CR26 indicator statement to the measures that
 demonstrate it (curated CLI validations and their objectives), the evidence
