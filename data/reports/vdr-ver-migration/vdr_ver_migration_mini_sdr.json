@@ -1,0 +1,176 @@
+{
+ "metadata": {
+  "schemaVersion": "0.2.0",
+  "rulesVersion": "2026.11.02.01",
+  "providerName": "Meridian Knowledge Solutions, LLC",
+  "offeringName": "Meridian LMS",
+  "framework": "20x",
+  "class": "C",
+  "asOfDate": "2026-12-15",
+  "fedrampId": "FR2527956755"
+ },
+ "responses": {
+  "VDR-CSO-ADT": {
+   "status": "Fully Implemented",
+   "explanation": "Detection and evaluation are automated end-to-end on daily crons with no manual triage gate."
+  },
+  "VDR-CSO-AKE": {
+   "status": "Fully Implemented",
+   "explanation": "CISA KEV screening is applied during evaluation and KEV-bearing resources are flagged with BOD 26-04 due-date tracking before activation."
+  },
+  "VDR-CSO-DAC": {
+   "status": "Fully Implemented",
+   "explanation": "Detection re-runs ride every pipeline execution (4-hourly validation plus daily VDR), so new or changed resources are rescanned promptly."
+  },
+  "VDR-CSO-DET": {
+   "status": "Fully Implemented",
+   "explanation": "Automated multi-source detection on the daily VDR cadence (rfc-0012): AWS security findings plus dependency and code scanning (osv_vulnerabilities.json, bandit-report.json), feeding dashboard-data/."
+  },
+  "VDR-CSO-DFR": {
+   "status": "Fully Implemented",
+   "explanation": "GitOps delivery, managed AWS services, and TLS-only ingress reduce the vulnerability surface by design (documented in architecture/)."
+  },
+  "VDR-CSO-FAV": {
+   "status": "Fully Implemented",
+   "explanation": "Pipeline problems are treated as vulnerabilities: execution_quality_report.json and validation_integrity_report.json audit each run, and ksi_vulnerability_bridge_log.json bridges validation failures into the VDR process."
+  },
+  "VDR-CSO-MSP": {
+   "status": "Fully Implemented",
+   "explanation": "Scanning and validation use read-only credentials defined in the CLI register; no security posture is weakened to facilitate scanning."
+  },
+  "VDR-CSO-RES": {
+   "status": "Fully Implemented",
+   "explanation": "The rfc-0012 response stack tracks, evaluates, monitors, and clocks every detected vulnerability - evaluated_vulnerabilities.json, vdr_vulnerability_status.json, accepted_risks_audit.json - regenerated and committed every run."
+  },
+  "VDR-CSO-SIR": {
+   "status": "Fully Implemented",
+   "explanation": "No sampling is used - the full resource population is scanned (see IVV-CSO-DUS); the optional sampling allowance is not exercised."
+  },
+  "VDR-TFR-KEV": {
+   "status": "Fully Implemented",
+   "explanation": "KEV due dates from the CISA catalog are tracked per vulnerability (BOD 26-04; Dec 7 enforcement burn-in) and surfaced in vdr_vulnerability_status.json."
+  },
+  "VDR-TFR-MVF": {
+   "status": "Not Applicable",
+   "correctiveActionPlan": {
+    "capStatus": "Not Applicable",
+    "capStatusExplanation": "This Rev5-specific rule does not apply to this 20x Class C offering; the applicable machine-verification obligation is covered under VDR-TFR-MVX."
+   },
+   "explanation": "Meridian LMS is a FedRAMP 20x Class C offering. Machine-based resources are verified and validated every 4 hours under VDR-TFR-MVX, which is the applicable framework-specific rule; the Rev5 monthly-verification rule is excluded for this profile."
+  },
+  "VDR-TFR-MVX": {
+   "status": "Fully Implemented",
+   "explanation": "Machine-based resources are verified every 4 hours - well inside the 3-day 20x Class C requirement; cadence is provable from ksi_history.jsonl."
+  },
+  "VDR-TFR-NMV": {
+   "status": "Fully Implemented",
+   "explanation": "Non-machine resources (human and process) are re-validated by the FRR-MAS human/process checks on every run - far exceeding the 3-month floor."
+  },
+  "VDR-TFR-PCD": {
+   "status": "Fully Implemented",
+   "explanation": "Full-population vulnerability detection runs daily - exceeding the monthly floor for non-drifting resources."
+  },
+  "VDR-TFR-PDD": {
+   "status": "Fully Implemented",
+   "explanation": "Full-population vulnerability detection runs daily - exceeding the 14-day floor for drift-likely resources."
+  },
+  "VDR-TFR-PSD": {
+   "status": "Fully Implemented",
+   "explanation": "Detection runs daily across the full population (no sampling needed) - meeting the 3-day representative-sample floor outright."
+  },
+  "VDR-TFR-PVR": {
+   "status": "Partially Implemented",
+   "explanation": "Per-class mitigation and remediation timeframes are read from the ruleset and enforced by automated clocks (including the 192-day acceptance clock carried across runs). The mechanism is fully operational; current remediation posture is below target: no CRITICAL findings are active, but a small number of lower-severity findings remain open against the 30-day expectation.",
+   "correctiveActionPlan": {
+    "capStatus": "In Progress",
+    "capStatusExplanation": "A prioritized patch campaign is underway: patch-policy infrastructure deployed via AWS Systems Manager Quick Setup, per-item investigations completed on the lead findings, all previously-open CRITICAL findings now closed, and the remaining items scheduled into the next production maintenance window.",
+    "capTargetDate": "2026-12-22",
+    "capExplanation": "Complete patching of the remaining overdue findings (no CRITICAL findings are currently active), returning the offering to in-timeframe posture ahead of the December change freeze; progress is recorded daily in the published per-rule history.",
+    "capConfidence": 80
+   },
+   "customerRisk": "Open CRITICAL/HIGH items beyond target timeframes extend the window of exploitability on the affected internal components. Each item carries a published reachability, exploitability, and potential-impact evaluation in the daily machine-readable VDR data.",
+   "providerCompensation": "Full-population vulnerability detection runs daily; every item is evaluated for internet reachability and exploitability; incident-response triggers fire for internet-reachable, likely-exploitable items; and per-item status is published continuously to the public trust center.",
+   "agencyCompensation": "Agencies can monitor per-item remediation status in the daily published VDR data on the public trust center and may request item-level detail through the FedRAMP Security Inbox."
+  },
+  "VDR-TFR-RMN": {
+   "status": "Fully Implemented",
+   "explanation": "Remaining low-impact vulnerabilities are tracked to closure during routine operations via the status tracker and the accepted-risk audit."
+  },
+  "VER-EVA-AIA": {
+   "status": "Fully Implemented",
+   "explanation": "Exploitability evaluation treats every detected vulnerability as exploitable and automatable absent specific contrary evidence; KEV- and EPSS-driven evaluators apply this default per item and record the determination in the published evaluated-vulnerabilities data (rfc-0012 stack)."
+  },
+  "VER-EVA-EFA": {
+   "status": "Fully Implemented",
+   "explanation": "Evaluation factors applied in rfc-0012 evaluators (reachability, exploitability, impact context) -> dashboard-data/evaluated_vulnerabilities.json"
+  },
+  "VER-EVA-EFP": {
+   "status": "Fully Implemented",
+   "explanation": "False-positive determinations recorded via accepted-risk false_positive category (config/accepted_risks.yaml) and vulnerability parser disposition fields"
+  },
+  "VER-EVA-EIR": {
+   "status": "Fully Implemented",
+   "explanation": "rfc-0012/reachability_assessor.py -> internet-reachability determinations in dashboard-data/assessed_vulnerabilities_integrated.json"
+  },
+  "VER-EVA-ELX": {
+   "status": "Fully Implemented",
+   "explanation": "rfc-0012 exploitability evaluation (CISA KEV + EPSS) -> dashboard-data/evaluated_vulnerabilities.json"
+  },
+  "VER-EVA-EPA": {
+   "status": "Fully Implemented",
+   "explanation": "rfc-0012/impact_timeline_evaluator.py Potential Agency Impact N-ratings per vulnerability -> dashboard-data/vdr_vulnerability_status.json"
+  },
+  "VER-EVA-GRV": {
+   "status": "Fully Implemented",
+   "explanation": "Logical grouping of affected resources in dashboard-data/cve_aggregated_vulnerabilities.json"
+  },
+  "VER-RPT-AVI": {
+   "status": "Fully Implemented",
+   "explanation": "rfc-0012/accepted_vulnerability_tracker.py output (rationale, remediation due dates, compliance rule citations) -> dashboard-data + accepted_risks_audit.json"
+  },
+  "VER-RPT-HLO": {
+   "status": "Fully Implemented",
+   "explanation": "Weekly and monthly VDR summary layers published by the VDR pipeline crons"
+  },
+  "VER-RPT-NID": {
+   "status": "Fully Implemented",
+   "explanation": "Redaction engine applied to all published validation and VDR artifacts (identifiers, ARNs, endpoints stripped before trust-center publication)"
+  },
+  "VER-RPT-PER": {
+   "status": "Fully Implemented",
+   "explanation": "publish-vdr-metrics workflow - daily JSON publication of detection/response activity to the public trust center"
+  },
+  "VER-RPT-RPD": {
+   "status": "Fully Implemented",
+   "explanation": "Public trust-center VDR metrics (redacted) constitute the responsible-public-disclosure channel (optional rule)"
+  },
+  "VER-RPT-VDT": {
+   "status": "Fully Implemented",
+   "explanation": "Per-vulnerability detail fields (detection_time, evaluation_completed_time, N-rating, remediation due dates) in dashboard-data/vdr_vulnerability_status.json"
+  },
+  "VER-TFR-EVU": {
+   "status": "Fully Implemented",
+   "explanation": "rfc-0012 evaluators run in the daily VDR pipeline; evaluation timestamps per vulnerability in dashboard-data/evaluated_vulnerabilities.json evidence the evaluation clock"
+  },
+  "VER-TFR-IRI": {
+   "status": "Fully Implemented",
+   "explanation": "VDR pipeline incident-response triggers for internet-reachable likely-exploitable vulnerabilities above the N-rating threshold (rfc-0012; incident path per FRR-ICP)"
+  },
+  "VER-TFR-MAV": {
+   "status": "Fully Implemented",
+   "explanation": "rfc-0012/accepted_vulnerability_tracker.py - 192-day acceptance clock measured from first evaluation (evaluation time carried across runs)"
+  },
+  "VER-TFR-MHR": {
+   "status": "Fully Implemented",
+   "explanation": "Monthly comprehensive VDR report (fedramp-vdr-pipeline monthly cron, 1st of month) - human-readable activity report"
+  },
+  "VER-TFR-MRH": {
+   "status": "Fully Implemented",
+   "explanation": "publish-vdr-metrics workflow - daily JSON publication of historical detection/response activity to the public trust center"
+  },
+  "VER-TFR-NRI": {
+   "status": "Fully Implemented",
+   "explanation": "Same VDR incident-trigger logic applied to non-internet-reachable N5 likely-exploitable vulnerabilities (optional rule at Class C)"
+  }
+ }
+}
